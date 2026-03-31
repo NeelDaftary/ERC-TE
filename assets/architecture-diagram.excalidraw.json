@@ -1,0 +1,29 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "erc-ca-research",
+  "description": "ERC-CA End-to-End System Architecture diagram. Import this into excalidraw.com to view/edit the interactive version.",
+  "note": "This is a snapshot of the architecture diagram created during the research phase. The interactive version was built using the Excalidraw MCP tool in Claude. The full diagram shows: Issuer Authority Layer → ERC-CA Token Contract → Corporate Action Modules → ICorporateActionReceiver Interface → Protocol-Specific Hooks → DeFi Protocols → End Users, with Supporting Infrastructure (Resolver, Oracle, Indexer, Cross-chain Relay) on the side.",
+  "elements_summary": {
+    "layers": [
+      "Issuer Authority (Multisig, Timelock, Roles, Governance, Compliance)",
+      "ERC-CA Token (ERC-20 Base, Scale Factor, Dispatcher, Registry, Snapshots, Lifecycle, Access Control)",
+      "Modules (Split, Dividend, Merger, Spinoff, Rights, Tender, Custom)",
+      "ICorporateActionReceiver Standard Interface",
+      "Protocol Hooks (UniV4, Aave, Perps, Options, ERC-4626, Bridge)",
+      "DeFi Protocols (AMMs, Lending, Perps, Options, Vaults, Bridges)",
+      "Supporting Infra (Beneficial Ownership Resolver, Oracle Wrappers, Event Indexer, Cross-chain Relay)",
+      "End Users (EOA Wallets, LP Providers, Depositors, Vault Shareholders)"
+    ],
+    "key_arrows": [
+      "Issuer → Token: announceAction()",
+      "Token → Modules: execute()",
+      "Modules → Interface: callbacks",
+      "Interface → Hooks → DeFi Protocols",
+      "DeFi → End Users: dividends, rights, spinoff tokens",
+      "Resolver → DeFi: resolves LPs, depositors",
+      "Oracle → Token: price feeds",
+      "Cross-chain Relay → Bridges: L1<>L2 action relay"
+    ]
+  }
+}

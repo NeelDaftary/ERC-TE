@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1080" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <style>
+      .zone { rx: 12; ry: 12; stroke-width: 1.5; }
+      .box { rx: 8; ry: 8; stroke-width: 1.5; }
+      .label { font-size: 13px; font-weight: 600; }
+      .sublabel { font-size: 11px; fill: #475569; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #64748b; }
+      .zone-label { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+      .arrow { stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-label { font-size: 10px; fill: #64748b; font-style: italic; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1300" height="1080" fill="#fafbfc"/>
+
+  <!-- Title -->
+  <text x="650" y="35" text-anchor="middle" class="title">ERC-CA: Corporate Actions Token Standard — System Architecture</text>
+  <text x="650" y="55" text-anchor="middle" class="subtitle">Standard interface (monolith) for DeFi · Modular execution for issuers · Timelocked governance</text>
+
+  <!-- ISSUER AUTHORITY LAYER -->
+  <rect x="50" y="75" width="1200" height="95" fill="#fef9c3" fill-opacity="0.5" stroke="#eab308" class="zone"/>
+  <text x="70" y="93" class="zone-label" fill="#854d0e">ISSUER AUTHORITY LAYER</text>
+  <rect x="70" y="105" width="150" height="50" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="145" y="127" text-anchor="middle" class="label" fill="#854d0e">Multisig</text>
+  <text x="145" y="142" text-anchor="middle" class="sublabel">(2-of-3)</text>
+  <rect x="250" y="105" width="150" height="50" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="325" y="127" text-anchor="middle" class="label" fill="#854d0e">Timelock</text>
+  <text x="325" y="142" text-anchor="middle" class="sublabel">Controller</text>
+  <rect x="430" y="105" width="150" height="50" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="505" y="127" text-anchor="middle" class="label" fill="#854d0e">Role Manager</text>
+  <text x="505" y="142" text-anchor="middle" class="sublabel">ISSUER / AGENT</text>
+  <rect x="610" y="105" width="150" height="50" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="685" y="127" text-anchor="middle" class="label" fill="#854d0e">Governance</text>
+  <text x="685" y="142" text-anchor="middle" class="sublabel">On-chain</text>
+  <rect x="790" y="105" width="220" height="50" fill="#fed7aa" stroke="#f97316" class="box"/>
+  <text x="900" y="127" text-anchor="middle" class="label" fill="#9a3412">Compliance Layer</text>
+  <text x="900" y="142" text-anchor="middle" class="sublabel">(ERC-3643 / ONCHAINID)</text>
+
+  <!-- Arrows between issuer boxes -->
+  <line x1="220" y1="130" x2="250" y2="130" class="arrow" stroke="#eab308"/>
+  <line x1="400" y1="130" x2="430" y2="130" class="arrow" stroke="#eab308"/>
+
+  <!-- ERC-CA TOKEN CONTRACT -->
+  <rect x="50" y="195" width="1200" height="270" fill="#dbeafe" fill-opacity="0.4" stroke="#3b82f6" stroke-width="2" class="zone"/>
+  <text x="70" y="213" class="zone-label" fill="#1e3a8a">ERC-CA TOKEN CONTRACT (ERCAToken.sol)</text>
+
+  <rect x="70" y="225" width="180" height="65" fill="#bfdbfe" stroke="#3b82f6" class="box"/>
+  <text x="160" y="250" text-anchor="middle" class="label" fill="#1e3a8a">ERC-20 Base</text>
+  <text x="160" y="265" text-anchor="middle" class="sublabel">balanceOf = shares × scaleFactor</text>
+
+  <rect x="270" y="225" width="160" height="65" fill="#bfdbfe" stroke="#3b82f6" class="box"/>
+  <text x="350" y="250" text-anchor="middle" class="label" fill="#1e3a8a">Scale Factor</text>
+  <text x="350" y="265" text-anchor="middle" class="sublabel">Engine (rebase core)</text>
+
+  <rect x="450" y="225" width="190" height="65" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" class="box"/>
+  <text x="545" y="250" text-anchor="middle" class="label" fill="#1e3a8a">Corporate Action</text>
+  <text x="545" y="265" text-anchor="middle" class="sublabel">Dispatcher</text>
+
+  <rect x="660" y="225" width="170" height="65" fill="#bfdbfe" stroke="#3b82f6" class="box"/>
+  <text x="745" y="250" text-anchor="middle" class="label" fill="#1e3a8a">Protocol</text>
+  <text x="745" y="265" text-anchor="middle" class="sublabel">Registry</text>
+
+  <rect x="850" y="225" width="190" height="65" fill="#bfdbfe" stroke="#3b82f6" class="box"/>
+  <text x="945" y="250" text-anchor="middle" class="label" fill="#1e3a8a">Snapshot Engine</text>
+  <text x="945" y="265" text-anchor="middle" class="sublabel">(checkpoints for record dates)</text>
+
+  <rect x="70" y="305" width="580" height="42" fill="#dbeafe" stroke="#93c5fd" class="box"/>
+  <text x="360" y="331" text-anchor="middle" class="sublabel" fill="#1e40af">Lifecycle:  ANNOUNCED → PREPARING → EXECUTING → SETTLED / CANCELLED</text>
+
+  <rect x="670" y="305" width="360" height="42" fill="#dbeafe" stroke="#93c5fd" class="box"/>
+  <text x="850" y="331" text-anchor="middle" class="sublabel" fill="#1e40af">Storage: shares mapping, scale checkpoints, action records</text>
+
+  <rect x="70" y="360" width="960" height="38" fill="#d1fae5" stroke="#34d399" class="box"/>
+  <text x="550" y="384" text-anchor="middle" class="sublabel" fill="#065f46">Access Control: ISSUER_ROLE | TRANSFER_AGENT_ROLE | ADMIN_ROLE | MODULE_ROLE (only modules mutate state)</text>
+
+  <!-- Arrow: Issuer → Token -->
+  <line x1="545" y1="170" x2="545" y2="195" class="arrow" stroke="#eab308"/>
+  <text x="555" y="186" class="arrow-label">announceAction()</text>
+
+  <!-- MODULES LAYER -->
+  <rect x="50" y="480" width="1200" height="80" fill="#ede9fe" fill-opacity="0.4" stroke="#8b5cf6" class="zone"/>
+  <text x="70" y="498" class="zone-label" fill="#5b21b6">CORPORATE ACTION MODULES (pluggable, independently audited)</text>
+
+  <rect x="65" y="510" width="120" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="125" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">SplitModule</text>
+  <rect x="195" y="510" width="130" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="260" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">DividendModule</text>
+  <rect x="335" y="510" width="125" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="398" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">MergerModule</text>
+  <rect x="470" y="510" width="125" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="533" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">SpinoffModule</text>
+  <rect x="605" y="510" width="120" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="665" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">RightsModule</text>
+  <rect x="735" y="510" width="120" height="38" fill="#ddd6fe" stroke="#8b5cf6" class="box"/>
+  <text x="795" y="534" text-anchor="middle" class="label" fill="#5b21b6" font-size="11">TenderModule</text>
+  <rect x="865" y="510" width="120" height="38" fill="#f5d0fe" stroke="#d946ef" class="box"/>
+  <text x="925" y="534" text-anchor="middle" class="label" fill="#86198f" font-size="11">CustomModule</text>
+
+  <!-- Arrow: Token → Modules -->
+  <line x1="545" y1="465" x2="545" y2="480" class="arrow" stroke="#8b5cf6"/>
+  <text x="555" y="476" class="arrow-label">execute()</text>
+
+  <!-- STANDARD INTERFACE -->
+  <rect x="50" y="585" width="1200" height="42" fill="#fee2e2" stroke="#ef4444" stroke-width="2" class="zone"/>
+  <text x="650" y="611" text-anchor="middle" class="label" fill="#991b1b" font-size="12">ICorporateActionReceiver — STANDARD INTERFACE (onSplit | onDividend | onMerger | onSpinoff | onRights | onTender | onFreeze)</text>
+
+  <!-- Arrow: Modules → Interface -->
+  <line x1="545" y1="560" x2="545" y2="585" class="arrow" stroke="#ef4444"/>
+  <text x="555" y="577" class="arrow-label">callbacks</text>
+
+  <!-- PROTOCOL HOOKS -->
+  <rect x="50" y="650" width="1200" height="42" fill="#d1fae5" fill-opacity="0.5" stroke="#22c55e" class="zone"/>
+  <text x="70" y="666" class="zone-label" fill="#166534" font-size="10">PROTOCOL-SPECIFIC INTEGRATION HOOKS</text>
+  <rect x="65" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="133" y="684" text-anchor="middle" font-size="9" fill="#166534">UniV4 Hook</text>
+  <rect x="210" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="278" y="684" text-anchor="middle" font-size="9" fill="#166534">Aave Adapter</text>
+  <rect x="355" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="423" y="684" text-anchor="middle" font-size="9" fill="#166534">Perps Adapter</text>
+  <rect x="500" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="568" y="684" text-anchor="middle" font-size="9" fill="#166534">Options Adapter</text>
+  <rect x="645" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="713" y="684" text-anchor="middle" font-size="9" fill="#166534">ERC-4626 Adapter</text>
+  <rect x="790" y="672" width="135" height="16" fill="#bbf7d0" stroke="#22c55e" rx="4" ry="4" stroke-width="1"/>
+  <text x="858" y="684" text-anchor="middle" font-size="9" fill="#166534">Bridge Relay</text>
+
+  <!-- DeFi PROTOCOLS -->
+  <rect x="50" y="715" width="1200" height="80" fill="#d1fae5" fill-opacity="0.3" stroke="#22c55e" class="zone"/>
+  <text x="70" y="733" class="zone-label" fill="#166534">DeFi PROTOCOLS (holding ERC-CA tokens)</text>
+
+  <rect x="65" y="745" width="155" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="143" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">AMMs (Uni V4)</text>
+  <rect x="230" y="745" width="155" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="308" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">Lending (Aave)</text>
+  <rect x="395" y="745" width="155" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="473" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">Perps (GMX)</text>
+  <rect x="560" y="745" width="155" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="638" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">Options (Opyn)</text>
+  <rect x="725" y="745" width="155" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="803" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">Vaults (4626)</text>
+  <rect x="890" y="745" width="175" height="38" fill="#bbf7d0" stroke="#22c55e" class="box"/>
+  <text x="978" y="769" text-anchor="middle" class="label" fill="#166534" font-size="11">Bridges / L2</text>
+
+  <!-- Arrows: Interface → Hooks → DeFi -->
+  <line x1="545" y1="627" x2="545" y2="650" class="arrow" stroke="#22c55e"/>
+  <line x1="545" y1="692" x2="545" y2="715" class="arrow" stroke="#22c55e"/>
+
+  <!-- SUPPORTING INFRA (right side) -->
+  <rect x="1070" y="295" width="180" height="260" fill="#fce7f3" fill-opacity="0.4" stroke="#ec4899" class="zone"/>
+  <text x="1085" y="313" class="zone-label" fill="#9d174d" font-size="10">SUPPORTING INFRA</text>
+  <rect x="1085" y="325" width="150" height="42" fill="#fce7f3" stroke="#ec4899" class="box"/>
+  <text x="1160" y="342" text-anchor="middle" class="label" fill="#9d174d" font-size="10">Beneficial</text>
+  <text x="1160" y="356" text-anchor="middle" class="sublabel" font-size="9">Ownership Resolver</text>
+  <rect x="1085" y="377" width="150" height="42" fill="#ffedd5" stroke="#f97316" class="box"/>
+  <text x="1160" y="394" text-anchor="middle" class="label" fill="#9a3412" font-size="10">Oracle Wrappers</text>
+  <text x="1160" y="408" text-anchor="middle" class="sublabel" font-size="9">(Chainlink + CA)</text>
+  <rect x="1085" y="429" width="150" height="42" fill="#ccfbf1" stroke="#14b8a6" class="box"/>
+  <text x="1160" y="446" text-anchor="middle" class="label" fill="#0f766e" font-size="10">Event Indexer</text>
+  <text x="1160" y="460" text-anchor="middle" class="sublabel" font-size="9">(Subgraph)</text>
+  <rect x="1085" y="481" width="150" height="42" fill="#ede9fe" stroke="#8b5cf6" class="box"/>
+  <text x="1160" y="501" text-anchor="middle" class="label" fill="#5b21b6" font-size="10">Cross-chain Relay</text>
+
+  <!-- Dashed arrows from infra -->
+  <line x1="1085" y1="346" x2="1050" y2="760" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead)"/>
+  <line x1="1085" y1="398" x2="1050" y2="260" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead)"/>
+  <line x1="1160" y1="523" x2="978" y2="745" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead)"/>
+
+  <!-- END USERS -->
+  <rect x="200" y="830" width="800" height="70" fill="#fef9c3" fill-opacity="0.4" stroke="#eab308" class="zone"/>
+  <text x="220" y="848" class="zone-label" fill="#854d0e">END USERS / BENEFICIAL OWNERS</text>
+  <rect x="220" y="860" width="120" height="28" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="280" y="879" text-anchor="middle" font-size="10" fill="#854d0e">EOA Wallets</text>
+  <rect x="355" y="860" width="120" height="28" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="415" y="879" text-anchor="middle" font-size="10" fill="#854d0e">LP Providers</text>
+  <rect x="490" y="860" width="120" height="28" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="550" y="879" text-anchor="middle" font-size="10" fill="#854d0e">Depositors</text>
+  <rect x="625" y="860" width="150" height="28" fill="#fef9c3" stroke="#eab308" class="box"/>
+  <text x="700" y="879" text-anchor="middle" font-size="10" fill="#854d0e">Vault Shareholders</text>
+
+  <!-- Arrow: DeFi → Users -->
+  <line x1="545" y1="795" x2="545" y2="830" class="arrow" stroke="#eab308"/>
+  <text x="555" y="818" class="arrow-label">dividends, rights, spinoff tokens</text>
+
+  <!-- Legend -->
+  <rect x="50" y="930" width="1200" height="130" fill="white" stroke="#e2e8f0" rx="8" ry="8"/>
+  <text x="70" y="955" font-size="13" font-weight="700" fill="#0f172a">Legend — Contract Count &amp; Lines of Code</text>
+  <rect x="70" y="970" width="14" height="14" fill="#fef9c3" stroke="#eab308" rx="2"/>
+  <text x="92" y="982" font-size="11" fill="#475569">Issuer Authority</text>
+  <rect x="220" y="970" width="14" height="14" fill="#bfdbfe" stroke="#3b82f6" rx="2"/>
+  <text x="242" y="982" font-size="11" fill="#475569">Core Token (1 contract, 930 lines)</text>
+  <rect x="460" y="970" width="14" height="14" fill="#ddd6fe" stroke="#8b5cf6" rx="2"/>
+  <text x="482" y="982" font-size="11" fill="#475569">Modules (6 contracts, 2,165 lines)</text>
+  <rect x="700" y="970" width="14" height="14" fill="#fee2e2" stroke="#ef4444" rx="2"/>
+  <text x="722" y="982" font-size="11" fill="#475569">Standard Interface (5 interfaces, 939 lines)</text>
+  <rect x="70" y="995" width="14" height="14" fill="#bbf7d0" stroke="#22c55e" rx="2"/>
+  <text x="92" y="1007" font-size="11" fill="#475569">DeFi Adapters (5 contracts, 1,802 lines)</text>
+  <rect x="330" y="995" width="14" height="14" fill="#fce7f3" stroke="#ec4899" rx="2"/>
+  <text x="352" y="1007" font-size="11" fill="#475569">Supporting Infra (2 contracts, 696 lines)</text>
+  <rect x="600" y="995" width="14" height="14" fill="#e0f2fe" stroke="#0ea5e9" rx="2"/>
+  <text x="622" y="1007" font-size="11" fill="#475569">UniV4 Hook (1 contract, 472 lines)</text>
+  <text x="70" y="1035" font-size="12" font-weight="600" fill="#0f172a">Total: 20 files · 19 Solidity contracts · 6,916 lines · 1 EIP specification</text>
+  <text x="70" y="1050" font-size="11" fill="#64748b">Covers all 8 corporate action types × 8 DeFi protocol categories = 64 interaction cases</text>
+</svg>
