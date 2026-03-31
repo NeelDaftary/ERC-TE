@@ -348,7 +348,7 @@ contract LendingCorporateActionAdapter is ICorporateActionReceiver {
         } else if (!frozen && isMarketFrozen) {
             // Only unfreeze if not in a permanent merger freeze
             // Check if there's an active merger
-            if (IERCA(ercaToken).currentActionState() != _SETTLED_OR_NONE()) {
+            if (uint8(IERCA(ercaToken).currentActionState()) != _SETTLED_OR_NONE()) {
                 isMarketFrozen = false;
                 emit MarketUnfrozen();
             }

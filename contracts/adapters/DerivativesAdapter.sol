@@ -233,7 +233,7 @@ contract DerivativesCorporateActionAdapter is ICorporateActionReceiver {
         emit DividendPriceImpact(
             actionId,
             amountPerShare,
-            "Ex-dividend price drop expected — do not liquidate on this drop"
+            "Ex-dividend price drop expected - do not liquidate on this drop"
         );
 
         return ICorporateActionReceiver.onCashDividend.selector;
